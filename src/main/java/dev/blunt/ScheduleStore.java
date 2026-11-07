@@ -11,7 +11,8 @@ import redis.clients.jedis.Jedis;
 public class ScheduleStore {
 
     public final static String lastFiredKey = "scheduler:last-fired";
-    public final static String scheduleFireScript = loadScript("lua/scheduleFire.lua");
+    private final static String scheduleFireScript = loadScript("lua/scheduleFire.lua");
+    private final static String advanceCursorScript = loadScript("lua/advanceCursor.lua");
 
     private static String loadScript(String resource) {
         try (InputStream in = JobQueue.class.getClassLoader().getResourceAsStream(resource)) {
@@ -45,6 +46,16 @@ public class ScheduleStore {
             }
 
             return LocalDateTime.parse(result);
+        }
+    }
+
+    public static void advanceCursor(Schedule schedule, LocalDateTime candidate, LeaderLock leaderLock) {
+        try (Jedis j = JobQueue.pool.getResource()) {
+            Object result = j.eval(
+                    advanceCursorScript,
+                    List.of(lastFiredKey, LeaderLock.leaderKey),
+                    List.of(schedule.getScheduleId(), candidate.toString(), leaderLock.getOwnerId())
+            );
         }
     }
 

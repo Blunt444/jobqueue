@@ -21,6 +21,11 @@ public class ScheduleRunner {
         LocalDateTime now = LocalDateTime.now();
 
         for (Schedule schedule : scheduleRegistry.getAll()) {
+
+            if(Thread.currentThread().isInterrupted()){
+                return;
+            }
+
             if (schedule.shouldRun(now)) {
                 catchUp(schedule, now);
             }
@@ -45,6 +50,8 @@ public class ScheduleRunner {
 
             if (schedule.shouldRun(candidate)) {
                 ScheduleStore.fire(schedule, candidate, leaderLock);
+            } else {
+                ScheduleStore.advanceCursor(schedule, candidate, leaderLock);
             }
         }
     }
