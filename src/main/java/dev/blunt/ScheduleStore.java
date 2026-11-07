@@ -49,6 +49,17 @@ public class ScheduleStore {
         }
     }
 
+    public static LocalDateTime getLastFired(String scheduleId) {
+        try (Jedis j = JobQueue.pool.getResource()) {
+            String result = j.get(lastFiredKey + ":" + scheduleId);
+
+            if (result == null) {
+                return null;
+            }
+            return LocalDateTime.parse(result);
+        }
+    }
+
     public static void advanceCursor(Schedule schedule, LocalDateTime candidate, LeaderLock leaderLock) {
         try (Jedis j = JobQueue.pool.getResource()) {
             Object result = j.eval(
@@ -56,6 +67,12 @@ public class ScheduleStore {
                     List.of(lastFiredKey, LeaderLock.leaderKey),
                     List.of(schedule.getScheduleId(), candidate.toString(), leaderLock.getOwnerId())
             );
+        }
+    }
+
+    public static void deleteCursor(String scheduleId) {
+        try (Jedis j = JobQueue.pool.getResource()) {
+            j.del(lastFiredKey + ":" + scheduleId);
         }
     }
 

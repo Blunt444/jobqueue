@@ -28,4 +28,37 @@ public class ScheduleRegistry {
     public Collection<Schedule> getAll() {
         return List.copyOf(scheduleRegistry.values());
     }
+
+    public boolean update(String scheduleId, CronExpression cronExpression, Job job) {
+        return scheduleRegistry.computeIfPresent(scheduleId, (id, oldSchedule)
+                -> new Schedule(
+                        oldSchedule.getScheduleId(),
+                        cronExpression,
+                        job,
+                        oldSchedule.getCreatedAt()
+                )
+        ) != null;
+    }
+
+    public boolean update(String scheduleId, CronExpression cronExpression) {
+        return scheduleRegistry.computeIfPresent(scheduleId, (id, oldSchedule)
+                -> new Schedule(
+                        oldSchedule.getScheduleId(),
+                        cronExpression,
+                        oldSchedule.getJob(),
+                        oldSchedule.getCreatedAt()
+                )
+        ) != null;
+    }
+
+    public boolean update(String scheduleId, Job job) {
+        return scheduleRegistry.computeIfPresent(scheduleId, (id, oldSchedule)
+                -> new Schedule(
+                        oldSchedule.getScheduleId(),
+                        oldSchedule.getCronExpression(),
+                        job,
+                        oldSchedule.getCreatedAt()
+                )
+        ) != null;
+    }
 }

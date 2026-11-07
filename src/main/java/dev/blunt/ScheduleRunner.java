@@ -22,13 +22,11 @@ public class ScheduleRunner {
 
         for (Schedule schedule : scheduleRegistry.getAll()) {
 
-            if(Thread.currentThread().isInterrupted()){
+            if (Thread.currentThread().isInterrupted()) {
                 return;
             }
 
-            if (schedule.shouldRun(now)) {
-                catchUp(schedule, now);
-            }
+            catchUp(schedule, now);
         }
     }
 
@@ -46,6 +44,11 @@ public class ScheduleRunner {
         long minutes = Math.min(1000, ChronoUnit.MINUTES.between(lastFired, nowMinute));
 
         for (int i = 1; i <= minutes; i++) {
+
+            if (Thread.currentThread().isInterrupted() || !leaderLock.isLeader()) {
+                return;
+            }
+
             LocalDateTime candidate = lastFired.plusMinutes(i);
 
             if (schedule.shouldRun(candidate)) {

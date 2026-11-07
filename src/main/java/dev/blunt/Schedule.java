@@ -17,6 +17,13 @@ public class Schedule {
         this.createdAt = LocalDateTime.now();
     }
 
+    public Schedule(String id, CronExpression cronExpression, Job job, LocalDateTime createdAt) {
+        this.id = id;
+        this.cronExpression = cronExpression;
+        this.job = job;
+        this.createdAt = createdAt;
+    }
+
     public boolean shouldRun(LocalDateTime dateTime) {
         return cronExpression.matches(dateTime);
     }
@@ -36,4 +43,5 @@ public class Schedule {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
+
 }
