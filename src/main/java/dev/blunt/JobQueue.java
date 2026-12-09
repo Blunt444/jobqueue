@@ -59,7 +59,8 @@ public class JobQueue {
 
     public static boolean push(Job job, long ms) {
         try (Jedis j = pool.getResource()) {
-            j.zadd(delayKey, ms, encode(job));
+            long delayMs = System.currentTimeMillis() + ms;
+            j.zadd(delayKey, delayMs, encode(job));
             return true;
         }
     }

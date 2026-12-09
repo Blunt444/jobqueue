@@ -10,25 +10,30 @@ import picocli.CommandLine;
 public class AddCommand implements Runnable {
     // @CommandLine.Parameters(index = "0")
     // String id;
-    @CommandLine.Parameters(index = "0")
+    @CommandLine.Option(names = { "-t", "--type" }, required = true)
     String type;
-    @CommandLine.Parameters(index = "1")
+    @CommandLine.Option(names = { "-p", "--payload" }, required = true)
     String payload;
 
-    @CommandLine.Parameters(index = "2", arity = "0..1")
-    String ms;
+    @CommandLine.Option(names = { "-d", "-delay" })
+    Long ms;
 
     @Override
     public void run() {
         System.out.println("Payload: " + payload);
-        Job job = new Job(UUID.randomUUID().toString(), type, payload);
 
-        if (ms == null) {
-            System.out.println("Without ms");
-            JobQueue.push(job);
-        } else {
-            System.out.println("With ms");
-            JobQueue.push(job, Long.parseLong(ms));
+        try {
+            Job job = new Job(UUID.randomUUID().toString(), type, payload);
+
+            if (ms == null) {
+                System.out.println("Without ms");
+                JobQueue.push(job);
+            } else {
+                System.out.println("With ms");
+                JobQueue.push(job, ms);
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }

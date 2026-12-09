@@ -18,6 +18,15 @@ public class Worker {
     void run() {
         while (running) {
             ClaimedJob claimedJob = JobQueue.claim(30_000);
+
+            if(claimedJob == null){
+                try {
+                    Thread.sleep(50);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+
             Job job = claimedJob.job();
             long fencingToken = claimedJob.fencingToken();
 

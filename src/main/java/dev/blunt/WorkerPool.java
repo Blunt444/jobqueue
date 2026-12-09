@@ -12,7 +12,7 @@ public class WorkerPool {
     private final ExecutorService executor;
     private final List<Worker> workers = new ArrayList<>();
 
-    WorkerPool(int poolSize) {
+    public WorkerPool(int poolSize) {
 
         if (poolSize <= 0) {
             throw new IllegalArgumentException("Pool size must be greater than 0.");
