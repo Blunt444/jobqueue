@@ -1,3 +1,14 @@
+dev\blunt\WorkerTest.class
+dev\blunt\AckCrashTest.class
+dev\blunt\DelayedjobsTest.class
+dev\blunt\HeartBeatTest.class
+dev\blunt\WorkerPoolTest.class
+dev\blunt\FencingTest.class
 dev\blunt\EncodeTest.class
+dev\blunt\CronExpressionParseFieldTest.class
 dev\blunt\RedisSmokeTest.class
+dev\blunt\LeaderLockTest.class
+dev\blunt\LeaseTest.class
+dev\blunt\CronExpressionParseTest.class
+dev\blunt\CronExpressionMatchesTest.class
 dev\blunt\JobQueueTest.class
