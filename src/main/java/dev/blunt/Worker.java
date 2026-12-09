@@ -23,7 +23,9 @@ public class Worker {
                 try {
                     Thread.sleep(50);
                 } catch (InterruptedException e) {
+                    System.out.println("A worker just died");
                     Thread.currentThread().interrupt();
+                    running = false;
                 }
             }
 
