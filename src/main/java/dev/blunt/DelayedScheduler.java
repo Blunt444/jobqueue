@@ -5,9 +5,12 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class DelayedScheduler {
-    private static final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    private static ScheduledExecutorService scheduler;
 
     public static void start() {
+
+        scheduler = Executors.newSingleThreadScheduledExecutor();
+
         scheduler.scheduleAtFixedRate(() -> {
             try {
                 long count = JobQueue.promoteDelayedJobs();
@@ -22,5 +25,6 @@ public class DelayedScheduler {
 
     public static void stop() {
         scheduler.shutdown();
+        scheduler = null;
     }
 }

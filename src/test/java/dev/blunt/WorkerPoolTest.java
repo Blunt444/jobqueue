@@ -51,7 +51,7 @@ public class WorkerPoolTest {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } finally {
-            pool.shutdown();
+            pool.stop();
         }
 
         assertTrue(finished, "Worker did not finish all jobs");

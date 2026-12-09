@@ -6,9 +6,11 @@ import java.util.concurrent.TimeUnit;
 
 public class RequeueScheduler {
 
-    private static final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    private static ScheduledExecutorService scheduler;
 
     public static void start() {
+
+        scheduler = Executors.newSingleThreadScheduledExecutor();
 
         scheduler.scheduleAtFixedRate(() -> {
             try {
@@ -26,5 +28,6 @@ public class RequeueScheduler {
 
     public static void stop() {
         scheduler.shutdown();
+        scheduler = null;
     }
 }
