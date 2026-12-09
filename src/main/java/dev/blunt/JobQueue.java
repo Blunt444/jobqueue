@@ -3,7 +3,9 @@ package dev.blunt;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import redis.clients.jedis.Jedis;
 import redis.clients.jedis.JedisPool;
@@ -36,6 +38,21 @@ public class JobQueue {
 
         } catch (IOException e) {
             throw new IllegalStateException("Couldn't laod lua scripts");
+        }
+    }
+
+    public static Map<String, Long> stats() {
+
+        try (Jedis j = pool.getResource()) {
+            Map<String, Long> stats = new LinkedHashMap<>();
+
+            stats.put("Waiting", j.llen(readyKey));
+            stats.put("Scheduled", j.zcard(delayKey));
+            stats.put("Running", j.zcard(activeKey));
+            stats.put("Retrying", j.zcard(retryKey));
+            stats.put("Dead", j.llen(deadKey));
+
+            return stats;
         }
     }
 
@@ -83,8 +100,7 @@ public class JobQueue {
             Object result = j.eval(
                     claimScript,
                     java.util.List.of(readyKey, activeKey, attemptsKey),
-                    java.util.List.of(String.valueOf(leaseMs))
-            );
+                    java.util.List.of(String.valueOf(leaseMs)));
 
             if (result == null) {
                 return null;
@@ -109,8 +125,7 @@ public class JobQueue {
             Object result = j.eval(
                     requeueScript,
                     java.util.List.of(retryKey, activeKey, attemptsKey, deadKey),
-                    java.util.List.of(String.valueOf(batchSize), String.valueOf(cap), String.valueOf(base))
-            );
+                    java.util.List.of(String.valueOf(batchSize), String.valueOf(cap), String.valueOf(base)));
 
             return ((Number) result).longValue();
         }
@@ -122,8 +137,7 @@ public class JobQueue {
             Object result = j.eval(
                     retryScript,
                     java.util.List.of(readyKey, retryKey),
-                    java.util.List.of(String.valueOf(batchSize))
-            );
+                    java.util.List.of(String.valueOf(batchSize)));
 
             return ((Number) result).longValue();
         }
@@ -136,8 +150,7 @@ public class JobQueue {
             Object result = j.eval(
                     ackScript,
                     java.util.List.of(activeKey, attemptsKey),
-                    java.util.List.of(jobEncode, String.valueOf(fencingToken))
-            );
+                    java.util.List.of(jobEncode, String.valueOf(fencingToken)));
 
             return ((Number) result).longValue() == 1;
         }
@@ -148,8 +161,7 @@ public class JobQueue {
             Object result = j.eval(
                     renewLeaseScript,
                     java.util.List.of(activeKey),
-                    java.util.List.of(String.valueOf(ms), encode(job))
-            );
+                    java.util.List.of(String.valueOf(ms), encode(job)));
 
             return ((Number) result).longValue() == 1;
         }
@@ -161,8 +173,7 @@ public class JobQueue {
             Object result = j.eval(
                     promoteDelayedScript,
                     java.util.List.of(readyKey, delayKey),
-                    java.util.List.of(String.valueOf(batchSize))
-            );
+                    java.util.List.of(String.valueOf(batchSize)));
 
             return ((Number) result).longValue();
         }

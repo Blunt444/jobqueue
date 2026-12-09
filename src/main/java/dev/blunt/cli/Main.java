@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
-@Command(name = "JobQueue", subcommands={AddCommand.class})
+@Command(name = "JobQueue", subcommands={AddCommand.class, StatsCommand.class})
 public class Main implements Runnable {
 
     public static final Scanner sc = new Scanner(System.in);
