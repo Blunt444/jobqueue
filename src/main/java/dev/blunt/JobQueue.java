@@ -56,6 +56,22 @@ public class JobQueue {
         }
     }
 
+    public static List<Job> peek(String state, int limit) {
+        try (Jedis j = pool.getResource()) {
+            List<String> raw = switch (state.toLowerCase()) {
+                case "waiting" -> j.lrange(readyKey, -limit, -1);
+                case "scheduled" -> j.zrange(delayKey, 0, limit - 1);
+                case "running" -> j.zrange(activeKey, 0, limit - 1);
+                case "retrying" -> j.zrange(retryKey, 0, limit - 1);
+                case "dead" -> j.lrange(deadKey, 0, limit - 1);
+                default -> throw new IllegalArgumentException(
+                        "Unkown state: " + state + " Use waiting, scheduled, running, retrying or dead.");
+            };
+
+            return raw.stream().map(JobQueue::decode).toList();
+        }
+    }
+
     public static String encode(Job job) {
         String encodedString = job.id() + "\t" + job.type() + "\t" + job.maxAttempts() + "\t" + job.payload();
         return encodedString;
