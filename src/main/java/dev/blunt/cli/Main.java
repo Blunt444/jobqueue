@@ -9,7 +9,8 @@ import java.util.regex.Pattern;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
-@Command(name = "JobQueue", subcommands={AddCommand.class, StatsCommand.class, ListCommand.class})
+@Command(name = "JobQueue", subcommands = { AddCommand.class, StatsCommand.class, ListCommand.class,
+        WorkerCommand.class })
 public class Main implements Runnable {
 
     public static final Scanner sc = new Scanner(System.in);
@@ -34,20 +35,17 @@ public class Main implements Runnable {
             List<String> list = new ArrayList<>();
             Matcher m = pattern.matcher(command);
 
-            while(m.find()){
-                if(m.group(1) != null){
-                    list.add(m.group(1));
-                }
-                else{
-                    list.add(m.group(2));
+            while (m.find()) {
+                if (m.group(1) != null) {
+                    if (!m.group(1).isBlank() || !m.group(1).isEmpty())
+                        list.add(m.group(1));
+                } else {
+                    if (!m.group(2).isBlank() || !m.group(2).isEmpty())
+                        list.add(m.group(2));
                 }
             }
 
             String[] tokens = list.toArray(new String[0]);
-
-            // for(String token : tokens){
-            //     System.out.println(token);
-            // }
             commandLine.execute(tokens);
         }
     }

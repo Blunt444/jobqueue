@@ -83,6 +83,20 @@ public class JobQueue {
         return job;
     }
 
+    public static void retryDead(String id) {
+        try (Jedis j = pool.getResource()) {
+            for (int i = 0; i < j.llen(deadKey); i++) {
+                Job job = decode(j.lindex(deadKey, i));
+
+                if (job.id().equals(id)) {
+                    push(job);
+                    j.lrem(deadKey, 1, encode(job));
+                    return;
+                }
+            }
+        }
+    } // use a lua script later.
+
     public static boolean push(Job job) {
         try (Jedis j = pool.getResource()) {
             j.lpush(readyKey, encode(job));
