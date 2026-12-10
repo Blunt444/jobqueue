@@ -73,6 +73,7 @@ public class WorkerCommand implements Runnable {
         @Override
         public void run() {
             if (parent.pool == null) {
+                System.out.println("No pool is running..");
                 return;
             }
 

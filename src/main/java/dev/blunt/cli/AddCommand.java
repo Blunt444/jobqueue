@@ -15,7 +15,7 @@ public class AddCommand implements Runnable {
     @CommandLine.Option(names = { "-p", "--payload" }, required = true)
     String payload;
 
-    @CommandLine.Option(names = { "-d", "-delay" })
+    @CommandLine.Option(names = { "-d", "--delay" })
     Long ms;
 
     @Override

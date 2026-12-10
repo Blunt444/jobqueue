@@ -17,6 +17,13 @@ public class Schedule {
         this.createdAt = LocalDateTime.now();
     }
 
+    public Schedule(CronExpression cronExpression, Job job, LocalDateTime createdAt){
+        this.id = UUID.randomUUID().toString();
+        this.cronExpression = cronExpression;
+        this.job = job;
+        this.createdAt = createdAt;
+    }
+
     public Schedule(String id, CronExpression cronExpression, Job job, LocalDateTime createdAt) {
         this.id = id;
         this.cronExpression = cronExpression;

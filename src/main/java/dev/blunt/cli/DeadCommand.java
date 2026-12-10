@@ -16,7 +16,7 @@ public class DeadCommand implements Runnable {
         if (JobQueue.retryDead(id)) {
             System.out.println("Requeued Dead job back into waiting.");
         } else {
-            System.out.println("Failed to requeue Dead job back into waiting.");
+            System.out.println("Failed to requeue Dead job back into waiting(Retried or Missing ID).");
         }
     }
 }

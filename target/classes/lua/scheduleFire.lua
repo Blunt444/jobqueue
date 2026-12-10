@@ -1,6 +1,6 @@
 local lastFiredKey = KEYS[1]
 local readyKey = KEYS[2]
-local leaderKey = kEYS[3]
+local leaderKey = KEYS[3]
 local id = ARGV[1]
 local candidate = ARGV[2]
 local job = ARGV[3]

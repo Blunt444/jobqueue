@@ -27,6 +27,7 @@ public class Worker {
                     Thread.currentThread().interrupt();
                     running = false;
                 }
+                continue;
             }
 
             Job job = claimedJob.job();

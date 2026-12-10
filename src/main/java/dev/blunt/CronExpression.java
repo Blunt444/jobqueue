@@ -15,6 +15,7 @@ public class CronExpression {
     private Set<Integer> daysOfWeek;
     private boolean isStrictDaysMonth = false;
     private boolean isStrictDaysWeek = false;
+    private String expression;
 
     public static Set<Integer> parseField(String field, int min, int max) {
         Set<Integer> result = new TreeSet<>();
@@ -145,8 +146,17 @@ public class CronExpression {
             throw new IllegalArgumentException("Invalid Expression");
         }
 
+        StringBuilder sb = new StringBuilder();
+
+        for(String split : splits){
+            sb.append(split.trim() + " ");
+        }
+
+        
         CronExpression result = new CronExpression();
 
+        result.expression = sb.toString().trim(); 
+        
         result.minutes = parseField(splits[0], 0, 59);
         result.hours = parseField(splits[1], 0, 23);
         result.daysOfMonth = parseField(splits[2], 1, 31);
@@ -207,6 +217,10 @@ public class CronExpression {
         }
 
         return true;
+    }
+
+    public String getExpression(){
+        return expression;
     }
 
     @Override
