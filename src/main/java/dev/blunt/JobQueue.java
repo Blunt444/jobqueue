@@ -27,6 +27,7 @@ public class JobQueue {
     private static final String retryScript = loadScript("lua/retry.lua");
     private static final String renewLeaseScript = loadScript("lua/renewLease.lua");
     private static final String promoteDelayedScript = loadScript("lua/promoteDelayed.lua");
+    private static final String retryDeadScript = loadScript("lua/retryDead.lua");
 
     private static String loadScript(String resource) {
         try (InputStream in = JobQueue.class.getClassLoader().getResourceAsStream(resource)) {
@@ -83,19 +84,22 @@ public class JobQueue {
         return job;
     }
 
-    public static void retryDead(String id) {
+    public static boolean retryDead(String id) {
         try (Jedis j = pool.getResource()) {
-            for (int i = 0; i < j.llen(deadKey); i++) {
-                Job job = decode(j.lindex(deadKey, i));
+            // for (int i = 0; i < j.llen(deadKey); i++) {
+            // Job job = decode(j.lindex(deadKey, i));
 
-                if (job.id().equals(id)) {
-                    push(job);
-                    j.lrem(deadKey, 1, encode(job));
-                    return;
-                }
-            }
+            // if (job.id().equals(id)) {
+            // push(job);
+            // j.lrem(deadKey, 1, encode(job));
+            // return;
+            // }
+            // }
+            Object result = j.eval(retryDeadScript, List.of(deadKey, readyKey), List.of(id));
+
+            return ((Number) (result)).longValue() == 1;
         }
-    } // use a lua script later.
+    }
 
     public static boolean push(Job job) {
         try (Jedis j = pool.getResource()) {
