@@ -9,7 +9,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class SchedulerService {
 
-    private ScheduledExecutorService executor = Executors.newSingleThreadScheduledExecutor();
+    private ScheduledExecutorService executor;
     private final LeaderLock leaderLock = new LeaderLock();
     private final ScheduleRunner scheduleRunner;
     private final AtomicBoolean started = new AtomicBoolean(false);
@@ -62,11 +62,11 @@ public class SchedulerService {
 
     public void start() {
 
-        executor = Executors.newSingleThreadScheduledExecutor();
-
         if (!started.compareAndSet(false, true)) {
             return;
         }
+
+        executor = Executors.newSingleThreadScheduledExecutor();
 
         executor.scheduleAtFixedRate(() -> {
             try {
@@ -80,7 +80,7 @@ public class SchedulerService {
 
     public void stop() {
 
-        if (!stopped.compareAndSet(false, true)) {
+        if (!started.compareAndSet(true, false)) {
             return;
         }
 

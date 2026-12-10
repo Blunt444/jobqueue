@@ -10,7 +10,7 @@ import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
 @Command(name = "JobQueue", subcommands = { AddCommand.class, StatsCommand.class, ListCommand.class,
-        WorkerCommand.class })
+        WorkerCommand.class, ScheduleCommand.class })
 public class Main implements Runnable {
 
     public static final Scanner sc = new Scanner(System.in);
