@@ -12,6 +12,10 @@ public class HandlerRegistry {
         handlers.put(type, handler);
     }
 
+    public static boolean delete(String type) {
+        return handlers.remove(type) == null ? false : true;
+    }
+
     public static Consumer<Job> getHandler(String type) {
         return handlers.get(type);
     }
