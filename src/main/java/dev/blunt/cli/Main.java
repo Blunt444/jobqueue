@@ -48,6 +48,12 @@ public class Main implements Runnable {
             String[] tokens = list.toArray(new String[0]);
             commandLine.execute(tokens);
         }
+
+        System.exit(0);
+    }
+
+    public static void printProjectName(){
+        System.out.print("JobQueue> ");
     }
 
     @Override

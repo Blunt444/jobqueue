@@ -1,10 +1,15 @@
 C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\ClaimedJob.java
 C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\cli\AddCommand.java
+C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\cli\DeadCommand.java
 C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\cli\ListCommand.java
 C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\cli\Main.java
+C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\cli\ScheduleCommand.java
 C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\cli\StatsCommand.java
+C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\cli\WorkerCommand.java
 C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\CronExpression.java
+C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\DelayedScheduler.java
 C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\HandlerRegistry.java
+C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\HandlerSetup.java
 C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\Job.java
 C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\JobQueue.java
 C:\Users\Blunt\Documents\jobqueue\src\main\java\dev\blunt\LeaderLock.java

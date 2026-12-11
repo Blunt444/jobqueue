@@ -6,6 +6,8 @@ import dev.blunt.DelayedScheduler;
 import dev.blunt.HandlerSetup;
 import dev.blunt.RequeueScheduler;
 import dev.blunt.RetryScheduler;
+import dev.blunt.ScheduleRegistry;
+import dev.blunt.SchedulerService;
 import dev.blunt.WorkerPool;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
@@ -34,12 +36,16 @@ public class WorkerCommand implements Runnable {
         }
 
         HandlerSetup.registerAll();
+        ScheduleRegistry registry = new ScheduleRegistry();
+        SchedulerService service = new SchedulerService(registry);
 
         pool = new WorkerPool(threads);
         pool.start();
         RequeueScheduler.start();
         DelayedScheduler.start();
         RetryScheduler.start();
+        service.start();
+
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             System.out.println("Stopping workers...");
@@ -47,6 +53,7 @@ public class WorkerCommand implements Runnable {
             RequeueScheduler.stop();
             DelayedScheduler.stop();
             RetryScheduler.stop();
+            service.stop();
         }));
 
         System.out.println("Started " + threads + " workers.");
