@@ -4,6 +4,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import dev.blunt.DelayedScheduler;
 import dev.blunt.HandlerSetup;
+import dev.blunt.HandlerSyncScheduler;
 import dev.blunt.RequeueScheduler;
 import dev.blunt.RetryScheduler;
 import dev.blunt.ScheduleRegistry;
@@ -44,6 +45,7 @@ public class WorkerCommand implements Runnable {
         RequeueScheduler.start();
         DelayedScheduler.start();
         RetryScheduler.start();
+        HandlerSyncScheduler.start();
         service.start();
 
 
@@ -53,6 +55,7 @@ public class WorkerCommand implements Runnable {
             RequeueScheduler.stop();
             DelayedScheduler.stop();
             RetryScheduler.stop();
+            HandlerSyncScheduler.stop();
             service.stop();
         }));
 
