@@ -42,11 +42,15 @@ public class HandlerRegistry {
                 String consumerString = entry.getValue();
 
                 if (consumerString.isBlank() || consumerString.isEmpty()) {
-                    if(!reportIds.contains(type)){
-                        System.out.println("Command is empty for handler. Please delete the handler. Handler name: " + type);
+                    if (!reportIds.contains(type)) {
+                        System.out.println(
+                                "Command is empty for handler. Please delete the handler. Handler name: " + type);
                         reportIds.add(type);
                     }
                     continue;
+                } else {
+                    if (reportIds.contains(type))
+                        reportIds.remove(type);
                 }
 
                 Consumer<Job> consumer = HandlerStore.decode(consumerString);

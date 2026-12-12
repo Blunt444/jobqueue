@@ -48,21 +48,21 @@ public class WorkerCommand implements Runnable {
         SchedulerService service = new SchedulerService(registry);
 
         pool = new WorkerPool(threads);
-        stop(pool::start);
-        stop(RequeueScheduler::start);
-        stop(DelayedScheduler::start);
-        stop(RetryScheduler::start);
-        stop(HandlerSyncScheduler::start);
-        stop(service::start);
+        pool.start();
+        RequeueScheduler.start();
+        DelayedScheduler.start();
+        RetryScheduler.start();
+        HandlerSyncScheduler.start();
+        service.start();
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             System.out.println("Stopping workers...");
-            pool.stop();
-            RequeueScheduler.stop();
-            DelayedScheduler.stop();
-            RetryScheduler.stop();
-            HandlerSyncScheduler.stop();
-            service.stop();
+            stop(pool::stop);
+            stop(RequeueScheduler::stop);
+            stop(DelayedScheduler::stop);
+            stop(RetryScheduler::stop);
+            stop(HandlerSyncScheduler::stop);
+            stop(service::stop);
         }));
 
         System.out.println("Started " + threads + " workers.");
