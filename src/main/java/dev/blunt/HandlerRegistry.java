@@ -11,6 +11,7 @@ import redis.clients.jedis.Jedis;
 public class HandlerRegistry {
 
     private final static Map<String, Consumer<Job>> handlers = new ConcurrentHashMap<>();
+    private final static Set<String> reportIds = new HashSet<>();
 
     public static void register(String type, Consumer<Job> handler) {
 
@@ -41,8 +42,11 @@ public class HandlerRegistry {
                 String consumerString = entry.getValue();
 
                 if (consumerString.isBlank() || consumerString.isEmpty()) {
-                    System.out.println("Command is empty for handler. Please delete the handler. Handler name: " + type);
-                    return;
+                    if(!reportIds.contains(type)){
+                        System.out.println("Command is empty for handler. Please delete the handler. Handler name: " + type);
+                        reportIds.add(type);
+                    }
+                    continue;
                 }
 
                 Consumer<Job> consumer = HandlerStore.decode(consumerString);

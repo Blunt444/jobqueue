@@ -3,7 +3,6 @@ package dev.blunt.cli;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import dev.blunt.DelayedScheduler;
-import dev.blunt.HandlerSetup;
 import dev.blunt.HandlerSyncScheduler;
 import dev.blunt.RequeueScheduler;
 import dev.blunt.RetryScheduler;
@@ -24,6 +23,14 @@ public class WorkerCommand implements Runnable {
     AtomicBoolean isCreated = new AtomicBoolean(false);
     WorkerPool pool;
 
+    private static void stop(Runnable r) {
+        try {
+            r.run();
+        } catch (Exception e) {
+            System.out.println("Error while stopping: " + e.getMessage());
+        }
+    }
+
     @Override
     public void run() {
         if (threads < 1) {
@@ -36,18 +43,17 @@ public class WorkerCommand implements Runnable {
             return;
         }
 
-        HandlerSetup.registerAll();
+        // HandlerSetup.registerAll();
         ScheduleRegistry registry = new ScheduleRegistry();
         SchedulerService service = new SchedulerService(registry);
 
         pool = new WorkerPool(threads);
-        pool.start();
-        RequeueScheduler.start();
-        DelayedScheduler.start();
-        RetryScheduler.start();
-        HandlerSyncScheduler.start();
-        service.start();
-
+        stop(pool::start);
+        stop(RequeueScheduler::start);
+        stop(DelayedScheduler::start);
+        stop(RetryScheduler::start);
+        stop(HandlerSyncScheduler::start);
+        stop(service::start);
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             System.out.println("Stopping workers...");
@@ -60,12 +66,6 @@ public class WorkerCommand implements Runnable {
         }));
 
         System.out.println("Started " + threads + " workers.");
-
-        // try {
-        // Thread.currentThread().join();
-        // } catch (InterruptedException e) {
-        // Thread.currentThread().interrupt();
-        // }
     }
 
     @Command(name = "resize")

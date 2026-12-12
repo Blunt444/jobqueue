@@ -18,13 +18,12 @@ public class HandlerStore {
     public static void save(String type, String consumer) {
         try (Jedis j = JobQueue.pool.getResource()) {
 
-            if (j.hget(handlersKey, type) != null) {
-                j.hset(handlersKey, type, consumer);
+            Object result = j.hset(handlersKey, type, consumer);
+
+            if (((Number) result).longValue() == 0)
                 System.out.println("Updated handler. Handler Type: " + type);
-            } else {
-                j.hset(handlersKey, type, consumer);
+            else
                 System.out.println("Added a new handler. Handler Type: " + type);
-            }
         }
     }
 

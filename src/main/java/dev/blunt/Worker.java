@@ -47,13 +47,17 @@ public class Worker {
                     Consumer<Job> handler = HandlerRegistry.getHandler(job.type());
                     if (handler != null) {
                         try (ScheduledExecutorService heartbeat = Executors.newSingleThreadScheduledExecutor()) {
-
                             try {
                                 heartbeat.scheduleAtFixedRate(() -> {
-                                    boolean renewed = JobQueue.renewLease(30_000, job);
+                                    try {
+                                        boolean renewed = JobQueue.renewLease(30_000, job);
 
-                                    if (!renewed) {
-                                        System.out.println("Couldn't renew lease for job id " + job.id());
+                                        if (!renewed) {
+                                            System.out.println("Couldn't renew lease for job id " + job.id());
+                                        }
+                                    } catch (Exception e) {
+                                        System.out.println(
+                                                "Heart beat error for job id " + job.id() + " : " + e.getMessage());
                                     }
                                 }, 10, 10, TimeUnit.SECONDS);
                             } catch (Exception e) {
