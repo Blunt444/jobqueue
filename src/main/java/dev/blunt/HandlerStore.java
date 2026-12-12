@@ -49,11 +49,11 @@ public class HandlerStore {
             // String type = parts[1];
             // String consumerString = parts[2];
 
-            Consumer<Job> consumer = (job) -> run(consumerString, job);
+            Consumer<Job> consumer = (job) -> CommandRunner.run(consumerString, job);
             return consumer;
 
         } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
+            throw new IllegalArgumentException("Invalid command");
         }
     }
 
