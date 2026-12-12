@@ -3,7 +3,6 @@ package dev.blunt;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
-import java.util.logging.Handler;
 
 public class HandlerSyncScheduler {
 
@@ -24,6 +23,9 @@ public class HandlerSyncScheduler {
     }
 
     public static void stop() {
+        if(service == null){
+            return;
+        }
         service.shutdown();
         service = null;
     }

@@ -23,6 +23,20 @@ public class HandlerCommand implements Runnable {
 
         @Override
         public void run() {
+
+            if (type.isBlank() || type.isEmpty()) {
+                System.out.println("Type can't be empty");
+                return;
+            } else if (type.chars().anyMatch(Character::isWhitespace)) {
+                System.out.println("Type shouldn't have space or tabs: " + type);
+                return;
+            }
+
+            if(consumer.isBlank() || consumer.isEmpty()){
+                System.out.println("Command is empty for handler. Handler name: " + type);
+                return;
+            }
+
             HandlerStore.save(type, consumer);
         }
     }
@@ -53,7 +67,7 @@ public class HandlerCommand implements Runnable {
 
         private void peek(List<Map.Entry<String, String>> handlers, int limit) {
             for (int i = 0; i < limit; i++) {
-                Map.Entry<String, String> handler = handlers.get(0);
+                Map.Entry<String, String> handler = handlers.get(i);
                 System.out.printf("%-10s %s\n", handler.getKey(), handler.getValue());
             }
         }

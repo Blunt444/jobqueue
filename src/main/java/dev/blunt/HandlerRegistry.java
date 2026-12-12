@@ -38,7 +38,14 @@ public class HandlerRegistry {
             Set<String> ids = new HashSet<>();
             for (Map.Entry<String, String> entry : HandlerStore.loadAll().entrySet()) {
                 String type = entry.getKey();
-                Consumer<Job> consumer = HandlerStore.decode(entry.getValue());
+                String consumerString = entry.getValue();
+
+                if (consumerString.isBlank() || consumerString.isEmpty()) {
+                    System.out.println("Command is empty for handler. Please delete the handler. Handler name: " + type);
+                    return;
+                }
+
+                Consumer<Job> consumer = HandlerStore.decode(consumerString);
                 ids.add(entry.getKey());
 
                 register(type, consumer);

@@ -25,8 +25,8 @@ public class CommandRunner {
         }
 
         for (int i = 0; i < tokens.length; i++) {
-            String token = tokens[i].toLowerCase();
-            tokens[i] = switch (token) {
+            String token = tokens[i];
+            tokens[i] = switch (token.toLowerCase()) {
                 case "{payload}" -> job.payload();
                 case "{id}" -> job.id();
                 case "{type}" -> job.type();
@@ -38,14 +38,20 @@ public class CommandRunner {
 
         ProcessBuilder pb = new ProcessBuilder(tokens);
         Map<String, String> env = pb.environment();
-        Path path = Paths.get("c:\\");
+
+        String home = System.getenv("JOBQUEUE_HOME");
+        if(home == null){
+            home = Path.of("").toAbsolutePath().toString();
+        }
+
+        Path path = Paths.get(home);
         pb.directory(path.toFile());
         pb.redirectErrorStream(true);
         pb.redirectOutput(ProcessBuilder.Redirect.INHERIT);
 
         env.put("JOB_ID", job.id());
         env.put("JOB_TYPE", job.type());
-        env.put("JOB_PAYLOAD", job.payload());
+        // env.put("JOB_PAYLOAD", job.payload());
         env.put("JOB_ATTEMPTS", job.attempts() + "");
         env.put("JOB_MAX_ATTEMPTS", job.maxAttempts() + "");
 

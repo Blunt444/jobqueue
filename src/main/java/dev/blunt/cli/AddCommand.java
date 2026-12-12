@@ -20,16 +20,16 @@ public class AddCommand implements Runnable {
 
     @Override
     public void run() {
-        System.out.println("Payload: " + payload);
+        // System.out.println("Payload: " + payload);
 
         try {
             Job job = new Job(UUID.randomUUID().toString(), type, payload);
 
             if (ms == null) {
-                System.out.println("Without ms");
+                // System.out.println("Without ms");
                 JobQueue.push(job);
             } else {
-                System.out.println("With ms");
+                // System.out.println("With ms");
                 JobQueue.push(job, ms);
             }
         } catch (IllegalArgumentException e) {

@@ -86,15 +86,6 @@ public class JobQueue {
 
     public static boolean retryDead(String id) {
         try (Jedis j = pool.getResource()) {
-            // for (int i = 0; i < j.llen(deadKey); i++) {
-            // Job job = decode(j.lindex(deadKey, i));
-
-            // if (job.id().equals(id)) {
-            // push(job);
-            // j.lrem(deadKey, 1, encode(job));
-            // return;
-            // }
-            // }
             Object result = j.eval(retryDeadScript, List.of(deadKey, readyKey), List.of(id));
 
             return ((Number) (result)).longValue() == 1;
@@ -118,7 +109,7 @@ public class JobQueue {
 
     public static Job poll() {
         try (Jedis j = pool.getResource()) {
-            String encodedString = j.rpop("jobs");
+            String encodedString = j.rpop(readyKey);
 
             if (encodedString == null) {
                 return null;

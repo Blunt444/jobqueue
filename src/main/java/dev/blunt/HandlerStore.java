@@ -37,24 +37,8 @@ public class HandlerStore {
     }
 
     public static Consumer<Job> decode(String consumerString) {
-
-        try {
-            // String[] parts = encodedString.split("\t", 2);
-
-            // if (parts.length != 2) {
-            // throw new IllegalArgumentException("The Handler is invalid. Handler: " +
-            // encodedString);
-            // }
-
-            // String type = parts[1];
-            // String consumerString = parts[2];
-
-            Consumer<Job> consumer = (job) -> CommandRunner.run(consumerString, job);
-            return consumer;
-
-        } catch (Exception e) {
-            throw new IllegalArgumentException("Invalid command");
-        }
+        Consumer<Job> consumer = (job) -> CommandRunner.run(consumerString, job);
+        return consumer;
     }
 
     public static Map<String, String> loadAll() {
