@@ -14,16 +14,16 @@ public class Tokenizer {
 
         while (m.find()) {
             if (m.group(1) != null) {
-                if (!m.group(1).isBlank() || !m.group(1).isEmpty())
+                if (!m.group(1).isBlank())
                     list.add(m.group(1));
             }
             else if(m.group(2) != null){
-                if(!m.group(2).isBlank() || !m.group(2).isEmpty()){
+                if(!m.group(2).isBlank()){
                     list.add(m.group(2));
                 }
             } 
             else {
-                if (!m.group(3).isBlank() || !m.group(3).isEmpty())
+                if (!m.group(3).isBlank())
                     list.add(m.group(3));
             }
         }
