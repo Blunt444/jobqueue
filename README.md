@@ -29,6 +29,12 @@ export JOBQUEUE_COMMAND_TIMEOUT_SECONDS=300
 2. **JOBQUEUE_HOME** is the folder where the handler commands run, so files like **do.py** are searched in this folder. Defaults to the folder you started the application from. Note: the program itself (first word of the command) is not searched in this folder on windows, so use a full path or something that is on the PATH.
 3. **JOBQUEUE_COMMAND_TIMEOUT_SECONDS** is how long a command can run before it gets killed. Defaults to 300.
 
+# Zine
+
+![zine](images/zine.jpg)
+
+**pdf format of zine is stored/located in /images**
+
 # Requirements
 1. Java 21
 2. Maven
@@ -195,9 +201,6 @@ handler list -l <limit>[optional defaults to 10] -m <asc|desc>
 
 So a job that always fails takes around 1.5 minutes to reach dead.
 
-# Zine
-
-**pdf format of zine is stored/located in /images**
 
 # Security Note
 Handlers run commands on the machine where the worker is running. So anyone who can write to your redis can make your worker run any command, if a worker is running with **JOBQUEUE_ALLOW_COMMANDS=true**. 
